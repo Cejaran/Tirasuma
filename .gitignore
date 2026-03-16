@@ -1,0 +1,9 @@
+# Configuración con credenciales
+config.php
+
+# Apache
+.htaccess
+
+# Logs
+*.log
+*.sql

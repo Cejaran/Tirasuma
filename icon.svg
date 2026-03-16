@@ -1,0 +1,26 @@
+<!-- icon.svg - Icono para TiraSuma -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fondo verde -->
+  <rect width="512" height="512" fill="#4CAF50" rx="80"/>
+  
+  <!-- Pantalla negra superior -->
+  <rect x="80" y="80" width="352" height="120" rx="8" fill="#2d2d2d"/>
+  
+  <!-- Números en pantalla (verde fosforescente) -->
+  <text x="410" y="165" font-size="70" font-weight="bold" text-anchor="end" fill="#00ff00" font-family="monospace">888</text>
+  
+  <!-- Papel/Ticket blanco -->
+  <rect x="80" y="220" width="160" height="212" rx="8" fill="white" stroke="#333" stroke-width="4"/>
+  
+  <!-- Líneas del ticket (más visibles) -->
+  <line x1="100" y1="250" x2="220" y2="250" stroke="#666" stroke-width="4"/>
+  <line x1="100" y1="280" x2="220" y2="280" stroke="#666" stroke-width="4"/>
+  <line x1="100" y1="310" x2="220" y2="310" stroke="#666" stroke-width="4"/>
+  <line x1="100" y1="340" x2="220" y2="340" stroke="#666" stroke-width="4"/>
+  <line x1="100" y1="370" x2="220" y2="370" stroke="#666" stroke-width="4"/>
+  <line x1="100" y1="400" x2="220" y2="400" stroke="#333" stroke-width="6"/>
+  
+  <!-- Botón $ grande (azul) -->
+  <circle cx="340" cy="310" r="65" fill="#2196F3"/>
+  <text x="340" y="345" font-size="90" font-weight="bold" text-anchor="middle" fill="white">$</text>
+</svg>

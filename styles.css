@@ -1,0 +1,455 @@
+/* styles.css - Estilos minimalistas para TiraSuma */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --border-color: #cccccc;
+    --btn-primary: #4CAF50;
+    --btn-danger: #f44336;
+    --btn-secondary: #2196F3;
+    --shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: var(--bg-secondary);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Layout principal */
+.container {
+    max-width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: var(--bg-primary);
+    padding: 5px;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: row; /* SIEMPRE horizontal */
+    overflow: hidden;
+}
+
+/* Panel de papel (izquierda) - SIEMPRE 50% */
+.papel-panel {
+    flex: 1;
+    width: 50%;
+    background: var(--bg-primary);
+    border-right: 2px solid var(--border-color);
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.papel {
+    background: white;
+    min-height: 100%;
+    padding: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+}
+
+.papel-header {
+    text-align: center;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+}
+
+.papel-header .fecha {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.papel-items {
+    margin-bottom: 8px;
+}
+
+.papel-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    font-size: 14px;
+}
+
+.papel-item.subtotal {
+    border-top: 1px dashed var(--border-color);
+    border-bottom: 2px solid var(--text-primary);
+    font-weight: bold;
+    margin: 8px 0 5px 0;
+    padding: 5px 0;
+    background: #f9f9f9;
+}
+
+.papel-item .descripcion {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding-left: 15px;
+}
+
+.papel-total {
+    border-top: 2px solid var(--text-primary);
+    border-bottom: 2px solid var(--text-primary);
+    padding: 8px 0;
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Panel de teclado (derecha) - SIEMPRE 50% */
+.teclado-panel {
+    width: 50%;
+    background: var(--bg-secondary);
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+}
+
+.display {
+    background: #2d2d2d;
+    color: #00ff00;
+    padding: 8px 5px;
+    font-size: 24px;
+    text-align: right;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    word-break: break-all;
+}
+
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    flex: 1;
+}
+
+.btn {
+    padding: 12px 4px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    background: var(--bg-primary);
+    transition: background 0.2s;
+    font-family: 'Courier New', monospace;
+}
+
+.btn:active {
+    transform: scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-numero {
+    background: white;
+}
+
+.btn-numero:hover {
+    background: #f0f0f0;
+}
+
+.btn-operacion {
+    background: var(--btn-secondary);
+    color: white;
+}
+
+.btn-operacion:hover {
+    background: #1976D2;
+}
+
+.btn-suma {
+    background: var(--btn-primary);
+    color: white;
+}
+
+.btn-suma:hover {
+    background: #45a049;
+}
+
+.btn-resta {
+    background: #ff9800;
+    color: white;
+}
+
+.btn-resta:hover {
+    background: #f57c00;
+}
+
+.btn-subtotal {
+    background: #9C27B0;
+    color: white;
+    font-size: 13px;
+}
+
+.btn-subtotal:hover {
+    background: #7B1FA2;
+}
+
+.btn-clear {
+    background: var(--btn-danger);
+    color: white;
+}
+
+.btn-clear:hover {
+    background: #da190b;
+}
+
+/* Botones de acción */
+.btn-accion {
+    padding: 12px 4px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    color: white;
+    transition: background 0.2s;
+}
+
+.btn-accion:active {
+    transform: scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-guardar {
+    background: #4CAF50;
+}
+
+.btn-guardar:hover {
+    background: #45a049;
+}
+
+.btn-pdf {
+    background: #f44336;
+}
+
+.btn-pdf:hover {
+    background: #da190b;
+}
+
+.btn-cargar {
+    background: #FF9800;
+}
+
+.btn-cargar:hover {
+    background: #f57c00;
+}
+
+.btn-nuevo {
+    background: #2196F3;
+}
+
+.btn-nuevo:hover {
+    background: #1976D2;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    padding: 10px;
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-size: 16px;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.ticket-item {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ticket-item:hover {
+    background: var(--bg-secondary);
+}
+
+.ticket-item-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.ticket-item-info {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.input-group {
+    margin-bottom: 10px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    /* En tablets mantener layout lado a lado */
+    .papel {
+        font-size: 13px;
+    }
+    
+    .papel-total {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* En móviles también mantener lado a lado */
+    .btn {
+        padding: 10px 3px;
+        font-size: 16px;
+    }
+    
+    .btn-accion {
+        padding: 10px 3px;
+        font-size: 16px;
+    }
+    
+    .display {
+        font-size: 20px;
+        padding: 6px 4px;
+        min-height: 35px;
+    }
+    
+    .papel {
+        font-size: 12px;
+        padding: 5px;
+    }
+    
+    .papel-total {
+        font-size: 14px;
+    }
+    
+    .teclado-panel {
+        padding: 3px;
+        gap: 3px;
+    }
+    
+    .teclado {
+        gap: 3px;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.papel-item {
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Loading */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+@media (orientation: landscape) {
+    .papel-panel {
+        width: 60%;  /* Más espacio al papel */
+    }
+    
+    .teclado-panel {
+        width: 40%;  /* Menos al teclado */
+    }
+}
